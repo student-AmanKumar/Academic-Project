@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Forecasting Web</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Import google icons -->
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=air" />
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
+     <!-- add icons from fontawesome -->
+     <script src="https://kit.fontawesome.com/bfc6a1edf2.js" crossorigin="anonymous"></script>
+     <style>
+        /* HEADER */
+    header {
+      /* background: linear-gradient(90deg,#4facfe,#00f2fe); */
+      color:white; padding:15px 30px;
+      display:flex; justify-content:space-between; align-items:center;
+      position:sticky; top:0; z-index:1000;
+      animation: slideDown 1s ease;
+    }
+    header h1 {font-size:1.5rem; letter-spacing:1px;}
+    nav {display:flex; gap:10px;}
+    nav a {
+      color:rgb(34, 33, 33); text-decoration:none; font-weight:bold;
+      position:relative; transition:0.3s;
+    }
+    nav a::after {
+      content:""; position:absolute; bottom:-5px; left:0;
+      width:0%; height:2px; background:orange;
+      transition:0.3s;
+    }
+    nav a:hover::after {width:100%;}
+
+    /* MOBILE MENU */
+    .menu-toggle {display:none; font-size:1.8rem; cursor:pointer;}
+    @media(max-width:768px){
+      nav {display:none; flex-direction:column;  position:absolute; top:-50px; right:0; width:70px;}
+      nav.active {display:flex;}
+      .menu-toggle {display:block;}
+    }
+     </style>
+</head>
+<body>
+
+ 
+<audio id="rainSound" loop>
+  <source src="https://www.soundjay.com/nature/rain-01.mp3" type="audio/mp3">
+</audio>
+
+<audio id="thunderSound">
+  <source src="https://www.soundjay.com/nature/thunder-01.mp3" type="audio/mp3">
+</audio>
+
+<main class="main-container">
+    <div class="header">
+    <h1>🌤 Weather Web</h1>
+    <!-- <span class="menu-toggle">☰</span> -->
+    <!-- <nav>
+      <a href="https://weatherfindingweb.netlify.app/">Home</a>
+      <a href="https://weatherfindingweb.netlify.app/">Forecast</a>
+      <a href="https://enchanting-aboutpage.netlify.app/">About</a>
+    </nav> -->
+    </div>
+
+    <header class="input-container">
+        
+ <input type="text" class="city-input" placeholder="Search City...">
+
+        <button class="search-btn">
+            
+<span class="material-symbols-outlined">
+         search
+              <button class="theme-btn">🌙</button>
+
+</span>
+
+        </button>
+
+    </header>
+    <section class="weather-info" style="display: none;">
+        <div class="location-date-container">
+            <div class="location">
+            <span class="material-symbols-outlined">
+                 
+          </span>
+          <h4 class="country-txt">Aligarh</h4>
+            </div>
+            
+         <h5 class="current-date-txt regular-txt"></h5>
+        </div>
+
+        <div class="weather-summary-container">
+
+            <img src="/weather/clouds.svg"  class="weather-summary-img">
+            <div class="weather-summary-info">
+                <h1 class="temp-txt">29 C</h1>
+                <h3 class="condition-txt regular-txt">Clouds</h3>
+            </div>
+            
+
+        </div>
+                 <h3 style="color:black;" id="hf">Hourly Forecast</h3>
+
+        <!-- wether hourly -->
+         <div class="hourly-container"></div>
+
+        <div class="weather-conditions-container">
+            <div class="condition-item" >
+                <span class="material-symbols-outlined">
+
+</span>
+
+
+<div class="condition-info">
+<h5 class="regular-txt" style="color:#60A5FA">Humidity</h5>
+<h5 class="humidity-value-txt">60%</h5>
+
+</div>
+  </div>
+<!-- add more -->
+             <div class="condition-item">
+  <span class="material-symbols-outlined">
+
+</span>
+
+<div class="condition-info">
+    <!-- <span class="material-symbols-outlined"></span> -->
+  <h5 class="regular-txt" style="color:#10B981">Wind Speed</h5>
+<h5 class="wind-value-txt">2 M/s</h5>
+
+</div>
+  </div>
+ 
+        </div>
+
+        <hr style="margin-bottom: 2rem;">
+
+                 <h3 style="color:black;" id="hf" >5 Day Forecast</h3>
+
+<div class="forecast-items-container">
+    <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+
+<!-- add more -->
+     <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+        <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+        <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+        <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+        <div class="forecast-item">
+        <h5 class="forecast-item-date regular-txt">05 Feb</h5>
+   <img src="/weather/thunderstorm.svg"  class="forecast-item-img">
+   <h5 class="forecast-item-temp">29 C</h5>
+    </div>
+
+
+</div>
+
+    </section>
+    <section class="search-city section-message" id="home">
+         <div>
+            <h1>Search City</h1>
+            <h4 class="regular-txt">
+                Find out the weather condition of the city
+            </h4>
+         </div>
+
+    </section>
+
+      <section class="not-found section-message" style="display:none;">
+        <img class = "message-img" src="/message/not-found.png">
+         <div>
+            <h1>Search City</h1>
+            <h4 class="regular-txt">
+                Find out the weather condition of the city
+            </h4>
+         </div>
+
+    </section>
+
+</main> 
+
+
+    <script src="script.js"></script>
+
+   <footer>
+    <p><span style="color:blue;font-weight: bold;">© </span>2026 Weather Web | Follow us:
+      <a href="https://github.com/student-AmanKumar"><i class="fa-brands fa-github"></i></a> 
+       <a href="https://www.linkedin.com/in/aman-kumar-462a21316/"><i class="fa-brands fa-linkedin"></i></a>
+             <a href="#"><i class="fa-brands fa-twitter"></i></a> 
+
+    </p>
+</footer> 
+</body>
+</html>                              

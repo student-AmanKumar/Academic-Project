@@ -1,4 +1,4 @@
-const apiKey = "ce275dfb596b49d5130eea517993050f";
+const apiKey = "add your api key here";
 
 // ELEMENTS
 const cityInput = document.querySelector(".city-input");
